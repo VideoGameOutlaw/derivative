@@ -15,6 +15,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      # Before 3.14 Python's \B did not match in an empty string, so the cross-check needs a current one.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
       - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure
@@ -22,6 +26,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      # Before 3.14 Python's \B did not match in an empty string, so the cross-check needs a current one.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
       - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++-18 -DDERIVATIVE_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure
