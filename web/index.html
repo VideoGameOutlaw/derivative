@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Type a regular expression and watch its derivatives, NFA and DFA.">
+<title>Derivative</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d8d4cb'/><text x='16' y='26' font-family='Georgia' font-size='30' text-anchor='middle' fill='%231f2fc4'>∂</text></svg>">
+<link rel="stylesheet" href="/src/ui/style.css">
+</head>
+<body>
+<main>
+  <section class="specimen" aria-label="Pattern and text">
+    <header>
+      <div class="glyph" aria-hidden="true">∂</div>
+      <div>
+        <h1>Derivative</h1>
+        <p>A regular expression, differentiated one letter at a time.</p>
+      </div>
+    </header>
+    <label class="field"><span>Pattern</span>
+      <input id="pattern" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">
+    </label>
+    <p id="message" role="status"></p>
+    <div id="examples" class="examples" aria-label="Examples"></div>
+    <label class="field small"><span>Text</span>
+      <input id="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">
+    </label>
+    <div class="tape" id="tape" aria-label="Text, one letter per cell"></div>
+    <div class="controls">
+      <button id="reset" aria-label="Back to the start">⇤</button>
+      <button id="prev" aria-label="Step back">←</button>
+      <button id="play" class="wide">Play</button>
+      <button id="next" aria-label="Step forward">→</button>
+      <output id="verdict"></output>
+    </div>
+    <ol class="steps" id="steps" aria-label="Derivatives so far"></ol>
+  </section>
+  <section class="sheet" aria-label="Diagrams">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="plate">
+      <div class="caption" id="caption"></div>
+      <svg id="diagram" role="img" aria-label="Diagram"></svg>
+      <div class="legend" id="legend"></div>
+      <button id="fit">Fit</button>
+    </div>
+    <div class="detail" id="detail"></div>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
